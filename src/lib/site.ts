@@ -4,7 +4,7 @@ export const site = {
   alternateName: "GoatJourney Academy",
   person: "وائل أرزيقات",
   personEn: "Wael Irzeqat",
-  email: "gaotjourney.ps@gmail.com",
+  email: "goatjourney.ps@gmail.com",
   phone: "+970594136723",
   whatsapp: "970594136723",
   description:

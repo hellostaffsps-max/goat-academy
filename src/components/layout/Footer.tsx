@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { site } from "@/lib/site";
 import {
   BookOpen,
   Camera,
@@ -127,10 +128,10 @@ export function Footer() {
               <div className="flex min-w-0 items-center gap-2">
                 <Mail className="h-4 w-4 text-accent" />
                 <a
-                  href="mailto:gaotjourney.ps@gmail.com"
+                  href={`mailto:${site.email}`}
                   className="inline-flex min-h-11 items-center break-all transition hover:text-accent"
                 >
-                  <bdi>gaotjourney.ps@gmail.com</bdi>
+                  <bdi>{site.email}</bdi>
                 </a>
               </div>
               <div className="flex min-w-0 items-center gap-2">
