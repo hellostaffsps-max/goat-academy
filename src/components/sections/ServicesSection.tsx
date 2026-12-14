@@ -4,9 +4,9 @@ export function ServicesSection() {
   return (
     <section className="section-padding space-y-6" id="services">
       <div>
-        <h2 className="heading-lg">خدمات وائل أرزيقات للمقاهي والباريستا</h2>
+        <h2 className="heading-lg">خدمات وائل أرزيقات للمقاهي</h2>
         <p className="body-base text-muted-foreground mt-3">
-          حدد ما يحتاجه مشروعك أو مسارك المهني، واقرأ تفاصيل الخدمة قبل التواصل.
+          استكشف خدمات تأسيس المقاهي وتطويرها، من تجهيز البار والمنيو إلى تدريب الفريق داخل مقهاك.
         </p>
       </div>
       <div className="grid sm:grid-cols-2 gap-5">

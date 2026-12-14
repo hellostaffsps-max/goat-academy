@@ -111,7 +111,7 @@ assert.equal(png.readUInt32BE(16), 1200);
 assert.equal(png.readUInt32BE(20), 630);
 const search = await get("/explore?q=Barista");
 assert.equal(search.status, 200);
-assert(search.html.includes("Barista Training Palestine"));
+assert(search.html.includes("On-site Barista Training in Palestine"));
 const sw = await get("/sw.js");
 assert(sw.headers.get("cache-control")?.includes("no-store"));
 console.log(

@@ -21,6 +21,7 @@ export async function generateMetadata({ params }: Props) {
 export default async function ServicePage({ params }: Props) {
   const s = getService((await params).slug);
   if (!s) notFound();
+  const onSiteBarista = s.slug === "barista-training-palestine";
   const request = `/consultant?service=${s.slug}`;
   return (
     <article className="space-y-12 pb-12">
@@ -60,8 +61,15 @@ export default async function ServicePage({ params }: Props) {
           ، مؤسس Goat Journey.
         </p>
         <Link href={request} className="btn-premium">
-          ناقش احتياجك لهذه الخدمة
+          {onSiteBarista ? "ناقش مشروع مقهاك" : "ناقش احتياجك لهذه الخدمة"}
         </Link>
+        {onSiteBarista && (
+          <p>
+            <Link href="/paths?path=barista" className="text-accent underline">
+              تعلّم ذاتياً: مسار الباريستا
+            </Link>
+          </p>
+        )}
       </header>
       <section className="space-y-4 max-w-3xl">
         <h2 className="heading-lg">لمن هذه الخدمة؟</h2>
@@ -130,10 +138,12 @@ export default async function ServicePage({ params }: Props) {
       <section className="card-premium p-8 space-y-4">
         <h2 className="heading-lg">لنحدد الخطوة المناسبة لك</h2>
         <p>
-          أرسل مدينتك واحتياجك، وسنناقش تفاصيل الخدمة والنطاق المناسب قبل الحجز.
+          {onSiteBarista
+            ? "أرسل مدينتك ومرحلة مشروعك، وسنحدد ما يحتاجه مقهاك قبل البدء."
+            : "أرسل مدينتك واحتياجك، وسنناقش تفاصيل الخدمة والنطاق المناسب قبل الحجز."}
         </p>
         <Link href={request} className="btn-premium">
-          تواصل بخصوص {s.name}
+          {onSiteBarista ? "اطلب استشارة لمقهاك" : `تواصل بخصوص ${s.name}`}
         </Link>
       </section>
       <nav aria-label="خدمات ذات صلة" className="space-y-3">

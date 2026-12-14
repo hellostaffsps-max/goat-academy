@@ -161,7 +161,7 @@ export default function ConsultantPage({
       .filter(Boolean)
       .join("، ");
 
-    return `*طلب تدريب أو استشارة قهوة - Goat Journey*
+    return `*طلب استشارة لمشروع مقهى - Goat Journey*
 ----------------------------------------
 *الاسم الكامل:* ${name}
 *رقم الهاتف:* ${normalizedPhone}
@@ -186,7 +186,7 @@ ${notes || "لا توجد تفاصيل إضافية"}`;
   const handleEmailSubmit = () => {
     if (!validateStep(1) || !validateStep(2) || !validateStep(3)) return;
     trackContact("email", serviceSlug);
-    const subject = encodeURIComponent("طلب تدريب أو استشارة قهوة - فلسطين");
+    const subject = encodeURIComponent("طلب استشارة لمشروع مقهى - فلسطين");
     const body = encodeURIComponent(getFormattedMessage().replace(/\*/g, ""));
     const mailtoUrl = `mailto:${site.email}?subject=${subject}&body=${body}`;
     window.location.href = mailtoUrl;
@@ -228,10 +228,9 @@ ${notes || "لا توجد تفاصيل إضافية"}`;
           <Sparkles className="w-3 h-3" />
           خدمات الاستشارات وتأسيس المقاهي في فلسطين
         </div>
-        <h1 className="heading-xl">طلب تدريب أو استشارة قهوة</h1>
+        <h1 className="heading-xl">طلب استشارة لمشروع مقهى</h1>
         <p className="text-base text-muted-foreground leading-relaxed">
-          خطط لمشروع مقهاك بذكاء ودقة. نساعدك في التأسيس، إعداد المنيو، تدريب
-          طاقم الباريستا، وتجهيز دراسات الجدوى المالية بالشيكل ₪.
+          نساعدك في تأسيس مقهاك أو تطويره، من تجهيز البار والمنيو إلى تدريب فريق الباريستا داخل مقهاك وعلى معداتك.
         </p>
       </div>
 

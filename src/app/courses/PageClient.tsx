@@ -305,15 +305,15 @@ export default function CoursesPageContent({
         )}
       </section>
       <section className="rounded-2xl border border-border bg-card p-6 text-center">
-        <h2 className="text-xl font-bold mb-2">جاهز للتدريب على المعدات؟</h2>
+        <h2 className="text-xl font-bold mb-2">تعلّم أساسيات الباريستا بخطوات مرتّبة</h2>
         <p className="text-muted-foreground mb-5">
-          تعرّف على التدريب العملي مع وائل أرزيقات، واختر ما يناسب مستواك وهدفك.
+          ابدأ بمسار التعلّم الذاتي وتابع دروس الطحن والإسبريسو وتبخير الحليب بالترتيب.
         </p>
         <Link
-          href="/services/barista-training-palestine"
+          href="/paths?path=barista"
           className="btn-premium inline-flex"
         >
-          استكشف تدريب الباريستا <ArrowLeft className="w-4 h-4" />
+          ابدأ مسار الباريستا <ArrowLeft className="w-4 h-4" />
         </Link>
       </section>
     </div>
