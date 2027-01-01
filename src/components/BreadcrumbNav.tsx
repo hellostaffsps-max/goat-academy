@@ -14,6 +14,8 @@ const breadcrumbMap: Record<string, string> = {
   services: "الخدمات",
   downloads: "الموارد المجانية",
   "success-stories": "أعمال وائل أرزيقات",
+  "honor-roll": "لوحة الشرف",
+  verify: "التحقق من الشهادات",
   explore: "البحث في الأكاديمية",
   paths: "مسارات التعلم",
   lesson: "درس",
