@@ -21,11 +21,18 @@ export function registryClient() {
   return createClient(url, secret, { auth: { persistSession: false, autoRefreshToken: false }, global: { fetch: (input, init) => fetch(input,{...init,cache:"no-store"}) } });
 }
 export function authorized(req: Request) {
-  const token=process.env.GJA_CERT_OWNER_TOKEN;
-  if (!token || token.length < 32) return false;
   const actual=req.headers.get("Authorization") || "";
   if(!actual.startsWith("Bearer "))return false;
   const hash=(v:string)=>createHash("sha256").update(v).digest();
+  const digest=process.env.GJA_CERT_OWNER_TOKEN_SHA256;
+  // Production can store only a one-way SHA-256 digest of a high-entropy owner token.
+  // If present but malformed, fail closed rather than falling back to another key.
+  if(digest!==undefined){
+    if(!/^[a-f0-9]{64}$/.test(digest))return false;
+    return timingSafeEqual(Buffer.from(digest,"hex"),hash(actual.slice(7)));
+  }
+  const token=process.env.GJA_CERT_OWNER_TOKEN;
+  if(!token||token.length<32)return false;
   return timingSafeEqual(hash(token),hash(actual.slice(7)));
 }
 export function cors(req: Request) {
