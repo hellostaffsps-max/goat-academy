@@ -88,6 +88,7 @@ const navGroups = [
       extraNavItems[2],
       extraNavItems[3],
       extraNavItems[4],
+      { id: "/honor-roll", label: "لوحة الشرف", icon: Trophy },
     ],
   },
 ];

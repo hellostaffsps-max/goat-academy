@@ -22,7 +22,7 @@ const nextConfig = {
   },
   async headers() {
     return [
-      ...["/admin/:path*", "/auth/:path*", "/settings", "/favorites"].map(
+      ...["/admin/:path*", "/auth/:path*", "/settings", "/favorites", "/verify/:path*", "/honor-roll"].map(
         (source) => ({
           source,
           headers: [

@@ -29,6 +29,8 @@ const resourceLinks = [
   { href: "/favorites", label: "دروسي المفضلة" },
   { href: "/consultant", label: "طلب استشارة" },
   { href: "/downloads", label: "الموارد المجانية" },
+  { href: "/honor-roll", label: "لوحة الشرف" },
+  { href: "/verify", label: "التحقق من الشهادات" },
   { href: "/success-stories", label: "أعمال وائل أرزيقات" },
   { href: "/about", label: "عن الأكاديمية" },
   { href: "/auth/login", label: "دخول الإدارة" },
